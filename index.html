@@ -362,7 +362,8 @@ h1 span { color: var(--lime); }
   const pick = () => PRIZES.findIndex(p => p.id === 'U3'); // демо: всегда $300
   // Настоящий код приза выдаёт сервер (ключ шифрования хранится только там и у куратора).
   // Без сервера (превью) показываем демо-код, который куратор не примет.
-  const makeCode = () => 'DEMO-' + Array.from({ length: 4 }, () => '0123456789'[Math.floor(rand() * 10)]).join('');
+  const DEMO_CODES = ["D94Y-LXE4","X8Q9-HXF6","YNZM-SDRE","YHGM-GHF6","CCEN-T2BW","BX2N-3FJT","7KWP-W528","GCPR-V7YW","2F3V-QTZN","3SX5-7HTM","RXRC-KEB2","ZC86-K6C3","KK4Y-EXCE","HWX9-ZATF","RNJL-RNJQ","Q7T9-RYR2","C7GP-W5HD","9DFA-MNQV","XTZ8-2MNU","BS94-9GZZ","HL9P-VZXB","4AVY-Y3SG","VQ6L-ZSB4","P5VP-DKNX","AYJC-CZBU","QET8-66H9","EJ7V-PG2R","KU4E-XM52","S94T-L469","8PU9-FEJ9","ZZ2A-LRN2","SVFH-ZJFQ","U7N9-KU7F","U8T4-GWVT","4KX6-KH4R","SMSK-KSEC","NAPH-TYRH","29ZN-QDCQ","3ZZ7-5TJ7","DJQF-RCGU","DKX9-SWHF","PBPE-HALR","74D8-3DZA","LJUU-K9N2","H7KF-5DEX","HQ3W-KY2G","2H4U-G5L4","DHUF-CLNY","DV9A-633A","KDZM-5VHF","FGZF-X7AE","7B5U-APEZ","2P8G-R2GU","VEAH-BYH8","GLCE-QHNL","RCVQ-FYT6","ZG9L-FXB6","QBVU-AMGN","QHS8-J3BD","WYQY-PXZ4"]; // демо: коды не проходят проверку куратора
+  const makeCode = () => 'RV-' + DEMO_CODES[Math.floor(rand() * DEMO_CODES.length)];
   const restAngle = (i, jitter = 0) => ((360 - i * SEG + jitter) % 360 + 360) % 360;
   const setRot = r => { rot = r; wheel.style.transform = `rotate(${r}deg)`; };
 
