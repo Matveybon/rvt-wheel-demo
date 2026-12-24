@@ -418,7 +418,7 @@ h1 span { color: var(--lime); }
     const parts = Array.from({ length: 160 }, () => ({
       x: innerWidth / 2 + (rand() - .5) * innerWidth * .3, y: innerHeight * .35,
       vx: (rand() - .5) * 14, vy: -rand() * 14 - 4, r: rand() * Math.PI,
-      vr: (rand() - .5) * .3 + rand() * 6, h: 3 + rand() * 4, c: cols[Math.floor(rand() * cols.length)],
+      vr: (rand() - .5) * .3, w: 5 + rand() * 6, h: 3 + rand() * 4, c: cols[Math.floor(rand() * cols.length)],
     }));
     const end = performance.now() + 3200;
     (function f(now) {
