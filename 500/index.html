@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Колесо фортуны RVT — демо $500</title>
+<meta name="claude:search" content="Страница с колесом фортуны для участников трейдингового сообщества RVT. Человек вписывает свой Telegram, крутит колесо и получает приз с кодом, который отправляет куратору. Тёмный сине-чёрный фон, персиково-золотые акценты, моноширинные подписи. Рулетка, розыгрыш, spin the wheel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;600;700;800&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0a0b18;
+  --bg-2: #12142a;
+  --bg-3: #181b36;
+  --line: #262a46;
+  --line-d: #1c1f38;
+  --lime: #f0d0b4;
+  --lime-2: #cf9f74;
+  --lime-ink: #7a5238;
+  --ink: #efe9e0;
+  --muted: #95929e;
+  --muted-d: #a6a4b6;
+  --coral: #e0654c;
+  --disp: 'Golos Text', system-ui, sans-serif;
+  --sans: 'Onest', system-ui, -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+html, body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { overflow-x: clip; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px 60px; }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+
+/* topbar */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 26px 0 18px; margin-bottom: 44px; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.mark { min-width: 24px; height: 24px; padding: 0 5px; border: 1.5px solid var(--lime); display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 9.5px; color: var(--lime); flex-shrink: 0; }
+.brand .name { font-family: var(--disp); font-weight: 600; font-size: 14px; }
+.toplink { font-family: var(--mono); font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .15s; }
+.toplink:hover { color: var(--lime); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.08fr); grid-template-areas: "text wheel" "play wheel"; column-gap: 56px; align-items: start; margin-bottom: 64px; }
+.h-text { grid-area: text; padding-top: 18px; }
+.h-play { grid-area: play; }
+.h-wheel { grid-area: wheel; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--lime-2); margin-bottom: 16px; }
+h1 { font-family: var(--disp); font-weight: 700; font-size: clamp(40px, 5.4vw, 66px); line-height: 1.02; letter-spacing: -.025em; color: var(--ink); margin-bottom: 22px; }
+h1 span { color: var(--lime); }
+.lead { font-family: var(--disp); font-weight: 500; font-size: clamp(19px, 2.2vw, 25px); line-height: 1.3; letter-spacing: -.01em; color: var(--muted-d); margin-bottom: 30px; }
+.lead b { font-weight: 700; color: var(--ink); }
+
+.strip { display: grid; grid-template-columns: minmax(0,1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.strip > div { padding: 18px 14px 16px 0; }
+.strip > div + div { border-left: 1px solid var(--line); padding-left: 16px; }
+.strip .v { font-family: var(--disp); font-weight: 700; font-size: 28px; letter-spacing: -.02em; line-height: 1; }
+.strip .l { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+
+/* form */
+.field-l { display: block; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 10px; }
+.field { display: flex; align-items: stretch; border: 1px solid var(--line); background: var(--bg-2); transition: border-color .15s; }
+.field:focus-within { border-color: var(--lime); }
+.field.bad { border-color: var(--coral); }
+.err { font-weight: 600; }
+.field span { display: grid; place-items: center; padding: 0 4px 0 16px; font-family: var(--mono); color: var(--lime); font-size: 16px; }
+.field input { flex: 1; background: none; border: 0; outline: 0; color: var(--ink); font: 500 16px var(--mono); padding: 15px 14px 15px 2px; min-height: 52px; }
+.field input::placeholder { color: #5d5b70; }
+.err { color: var(--coral); font-size: 13px; margin-top: 8px; min-height: 20px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--mono); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .07em; min-height: 52px; padding: 0 24px; border: 1px solid var(--lime); background: var(--lime); color: var(--bg); cursor: pointer; text-decoration: none; transition: background .15s, color .15s, opacity .15s; }
+.btn:hover { background: #f6dfca; }
+.btn:focus-visible, .ghost:focus-visible, .toplink:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.wide { width: 100%; margin-top: 6px; }
+.btn.big { min-height: 64px; font-size: 15px; }
+#rMore { margin-top: 18px; }
+.stage.can { cursor: pointer; }
+.ghost { display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; min-height: 46px; padding: 0 18px; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; transition: border-color .15s, color .15s; }
+.ghost:hover { border-color: var(--lime); color: var(--lime); }
+.fine { font-size: 13px; color: var(--muted); margin-top: 16px; line-height: 1.6; }
+.fine b { color: var(--ink); font-weight: 600; }
+
+/* result */
+.result { border: 1px solid var(--line); background: var(--bg-2); padding: 26px 24px 24px; animation: rise .5s ease both; }
+.result .eyebrow { margin-bottom: 10px; }
+.r-prize { font-family: var(--disp); font-weight: 700; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.08; letter-spacing: -.02em; color: var(--lime); margin-bottom: 22px; }
+.r-code { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; margin-bottom: 18px; }
+.r-code .k { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.r-code .c { font-family: var(--mono); font-weight: 700; font-size: 20px; letter-spacing: .08em; color: var(--ink); }
+.r-msg { font-family: var(--mono); font-size: 13px; color: var(--muted-d); background: var(--bg); border: 1px solid var(--line-d); padding: 12px 14px; margin-bottom: 16px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.r-act { display: flex; gap: 10px; flex-wrap: wrap; }
+.r-act > * { flex: 1 1 200px; }
+.again { width: 100%; margin-top: 10px; border-style: dashed; color: var(--muted-d); }
+.copied { color: var(--lime); font-family: var(--mono); font-size: 12px; margin-top: 10px; min-height: 18px; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* wheel */
+.stage { position: relative; width: 100%; max-width: 560px; margin-left: auto; aspect-ratio: 1; }
+.stage::before { content: ""; position: absolute; inset: -8%; background: radial-gradient(closest-side, rgba(240,208,180,.13), rgba(240,208,180,.04) 60%, transparent 72%); pointer-events: none; }
+#wheel { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.pointer { position: absolute; left: 50%; top: -2.2%; width: 9%; transform: translateX(-50%); transform-origin: 50% 20%; z-index: 2; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); transition: transform .08s ease-out; }
+.pointer.tick { transform: translateX(-50%) rotate(-14deg); transition: none; }
+.hub { position: absolute; left: 50%; top: 50%; width: 19%; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; background: var(--bg); border: 1.5px solid var(--lime); display: grid; place-items: center; z-index: 2; box-shadow: 0 0 0 6px #0a0b18, 0 10px 30px rgba(0,0,0,.5); }
+.hub b { font-family: var(--mono); font-weight: 700; color: var(--lime); font-size: clamp(13px, 2.2vw, 20px); letter-spacing: .04em; }
+.stage-cap { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; max-width: 560px; margin: 18px 0 0 auto; }
+.stage-cap b { color: var(--lime); font-weight: 600; }
+
+/* sections */
+.sec { margin-bottom: 60px; }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.sec-h h2 { font-family: var(--disp); font-weight: 600; font-size: 21px; letter-spacing: -.01em; }
+.sec-h .sub { font-size: 14px; color: var(--muted); }
+
+.prizes { border-top: 1px solid var(--line); }
+.p-row { display: grid; grid-template-columns: 34px minmax(0,1fr) 92px minmax(80px,180px) 54px; gap: 18px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--line); }
+.p-row.jp { background: var(--bg-2); }
+.p-row .n { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.p-row .t { font-family: var(--disp); font-weight: 600; font-size: 16px; }
+.p-row .d { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.p-row .tag { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-d); }
+.p-row .tag.rare { color: var(--lime-2); }
+.p-row .tag.top { color: var(--lime); }
+.p-row .bar { height: 3px; background: var(--line); position: relative; }
+.p-row .bar i { position: absolute; inset: 0 auto 0 0; background: var(--lime); }
+.p-row .pct { font-family: var(--mono); font-weight: 700; font-size: 13px; text-align: right; }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.steps > div { padding: 24px 22px 24px 0; }
+.steps > div + div { border-left: 1px solid var(--line); padding-left: 22px; }
+.steps .s { font-family: var(--mono); font-size: 11px; color: var(--lime-2); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; }
+.steps h3 { font-family: var(--disp); font-weight: 600; font-size: 17px; margin-bottom: 6px; }
+.steps p { font-size: 14px; color: var(--muted); }
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 44px; }
+.rules p { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--muted-d); }
+.rules p b { color: var(--ink); font-weight: 600; }
+
+.foot { border-top: 1px solid var(--line); padding-top: 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+/* ===== Новогоднее ===== */
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+.topbar { position: relative; }
+.garland { position: absolute; left: 0; top: 100%; width: 100%; height: 34px; pointer-events: none; overflow: visible; }
+.garland path { fill: none; stroke: #3a3e5e; stroke-width: 1.4; }
+.garland .bulb { animation: twinkle 2.6s ease-in-out infinite; }
+.garland .bulb.d1 { animation-delay: -.9s; } .garland .bulb.d2 { animation-delay: -1.7s; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+.rim-bulb { animation: rim 1.4s ease-in-out infinite alternate; }
+.rim-bulb.b { animation-delay: -1.4s; }
+@keyframes rim { from { opacity: 1; } to { opacity: .3; } }
+.brand .flake { display: inline-block; margin-right: 7px; color: #cfe6f2; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0,1fr); grid-template-areas: "text" "wheel" "play"; }
+  .stage, .stage-cap { margin-left: auto; margin-right: auto; }
+  .h-wheel { margin-bottom: 36px; }
+  .h-text { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .topbar { margin-bottom: 30px; }
+  .strip .v { font-size: 22px; }
+  .strip > div { padding-right: 8px; }
+  .strip > div + div { padding-left: 10px; }
+  .p-row { grid-template-columns: minmax(0,1fr) 54px; gap: 6px 14px; }
+  .p-row .n, .p-row .bar { display: none; }
+  .p-row .tag { grid-column: 1; grid-row: 2; }
+  .p-row .pct { grid-column: 2; grid-row: 1 / span 2; }
+  .steps, .rules { grid-template-columns: minmax(0,1fr); }
+  .steps > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result, .garland .bulb, .rim-bulb { animation: none; }
+  .pointer, .btn, .ghost { transition: none; }
+}
+@media (max-width: 520px) { .brand .name { font-size: 12.5px; } .brand .flake { margin-right: 5px; }
+  .topbar { margin-bottom: 24px; } h1 { margin-bottom: 14px; } .lead { margin-bottom: 20px; } .strip { margin-bottom: 22px; } .strip > div { padding-top: 12px; padding-bottom: 12px; } .h-wheel { margin-bottom: 22px; } }
+/* Телефон: на первом экране только шапка, колесо, ник и кнопка. Колесо — почти во всю ширину и подстраивается под высоту экрана. */
+@media (max-width: 600px) {
+  .lead, .strip { display: none; }
+  h1 { font-size: 26px; line-height: 1.1; margin-bottom: 26px; text-align: center; }
+  .topbar { justify-content: center; text-align: center; margin-bottom: 26px; padding-top: 14px; padding-bottom: 14px; }
+  .field-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .h-wheel { margin: 0 -12px 16px; }
+  .stage { max-width: max(240px, min(100%, calc(100vh - 296px))); max-width: max(240px, min(100%, calc(100svh - 296px))); }
+  .stage::before { inset: -2%; }
+  .field input { min-height: 48px; padding-top: 12px; padding-bottom: 12px; }
+  .btn.big { min-height: 56px; }
+  .err { margin-top: 4px; min-height: 16px; font-size: 12.5px; }
+  .hero { margin-bottom: 20px; }
+  .wrap { padding-bottom: 20px; }
+}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="brand"><span class="mark">RVT</span><span class="name"><span class="flake" aria-hidden="true">❄</span>Новогодний подарок от Рустама Васильевича</span></div>
+  <svg class="garland" id="garland" aria-hidden="true"></svg>
+</header>
+
+<section class="hero">
+  <div class="h-text">
+    <h1>Колесо фортуны <span>RVT</span></h1>
+    <p class="lead">Для действующих и новых участников сообщества</p>
+    <div class="strip tnum">
+      <div><div class="v" id="nPrizes">6</div><div class="l">призов на колесе</div></div>
+    </div>
+  </div>
+
+  <div class="h-wheel">
+    <div class="stage can" id="stage">
+      <svg class="pointer" id="pointer" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 50 L3 8 A19 19 0 0 1 37 8 Z" fill="#f0d0b4"/><circle cx="20" cy="14" r="5" fill="#0a0b18"/></svg>
+      <svg id="wheel" viewBox="-260 -260 520 520" role="img" aria-label="Колесо с призами"></svg>
+      <div class="hub"><b>RVT</b></div>
+    </div>
+  </div>
+
+  <div class="h-play">
+    <div id="play">
+      <label class="field-l" for="tg">Ваш Telegram</label>
+      <div class="field" id="field"><span>@</span><input id="tg" name="tg" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ник в Telegram" maxlength="40" enterkeyhint="go"></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn wide big" id="spinBtn" type="button">Крутить колесо</button>
+    </div>
+
+    <div class="result" id="result" hidden aria-live="polite">
+      <div class="eyebrow">Ваш приз</div>
+      <div class="r-prize" id="rPrize"></div>
+      <div class="r-code"><span class="k">Код приза</span><span class="c tnum" id="rCode"></span></div>
+      <div class="r-msg" id="rMsg"></div>
+      <div class="r-act">
+        <a class="btn" id="rTg" href="#" target="_blank" rel="noopener" hidden>Написать куратору →</a>
+        <button class="ghost" id="rCopy" type="button">Скопировать сообщение</button>
+      </div>
+      <button class="ghost again" id="rAgain" type="button" hidden>↻ Крутить ещё раз · тест</button>
+      <div class="copied" id="copied"></div>
+      <p class="fine" id="rNote">Демонстрация: по этой странице приз не выдаётся.</p>
+      <button class="btn wide big" id="rMore" type="button" hidden>Крутить ещё раз</button>
+    </div>
+  </div>
+</section>
+
+
+</div>
+<canvas id="confetti" hidden></canvas>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<script>
+{
+  // ===== Настройки =====
+  const CONFIG = {
+    // Ник куратора в Telegram без @. Пусто — кнопка «Написать куратору» скрыта, остаётся копирование.
+    CURATOR: '',
+    // Адрес веб-приложения Google Apps Script (см. ~/rvt-server/ИНСТРУКЦИЯ.md).
+    // Пусто — пробный режим без сервера.
+    // В предпросмотре Claude связь с Google заблокирована, поэтому там всегда пробный режим.
+    API_URL: '', // демо: без сервера, счётчик не трогается
+    STORE_KEY: 'rvt-wheel-demo',
+    SPIN_MS: 6800,
+    // Тестовый режим: после прокрутки есть кнопка «Крутить ещё раз». Перед отправкой ученикам поставить false.
+    TEST_MODE: false,
+  };
+
+  // Призы по кругу (по часовой стрелке). Какой приз выпал, решает сервер.
+  // Порядок должен совпадать со скриптом сервера и страницей куратора.
+  const PRIZES = [
+    { id: 'IN', name: 'Индикатор для торговли', lines: ['Индикатор', 'для торговли'] },
+    { id: 'U1', name: '$1 000', lines: ['$1 000'], jackpot: true },
+    { id: 'TS', name: 'Трейдинг-сессия с трейдером RVT', lines: ['Трейдинг-сессия'] },
+    { id: 'CP', name: 'Криптоприватка', lines: ['Криптоприватка'] },
+    { id: 'U0', name: '$100', lines: ['$100'], jackpot: true },
+    { id: 'RC', name: 'Личный созвон с Рустамом', lines: ['Созвон', 'с Рустамом'] },
+    { id: 'MB', name: 'MacBook', lines: ['MacBook'], jackpot: true },
+    { id: 'TR', name: 'Разбор сделок с трейдером RVT', lines: ['Разбор сделок'] },
+    { id: 'U3', name: '$300', lines: ['$300'], jackpot: true },
+    { id: 'BN', name: 'Бонус 150% на повторное пополнение', lines: ['Бонус 150%', 'на пополнение'] },
+    { id: 'ST', name: 'Подбор торговой стратегии', lines: ['Подбор', 'торговой стратегии'] },
+    { id: 'UH', name: '$500', lines: ['$500'], jackpot: true },
+  ];
+
+  const N = PRIZES.length, SEG = 360 / N, R = 228;
+  const $ = id => document.getElementById(id);
+  const wheel = $('wheel'), pointer = $('pointer');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rot = 0, spinning = false;
+  const PREVIEW = !!self.claude; // открыто внутри Claude: сервер недоступен
+
+  // ===== Хранилище =====
+  const store = {
+    get() { return null; }, // демо: после перезагрузки всё с начала
+    set() {},
+    clear() { try { localStorage.removeItem(CONFIG.STORE_KEY); } catch {} },
+  };
+  if (location.hash === '#r-6de4f64c') { store.clear(); history.replaceState(null, '', location.pathname); }
+
+  // ===== Рисуем колесо =====
+  const pt = (a, r) => { const t = (a - 90) * Math.PI / 180; return [r * Math.cos(t), r * Math.sin(t)]; };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  const segs = PRIZES.map((p, i) => {
+    const a0 = i * SEG - SEG / 2, a1 = a0 + SEG;
+    const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+    const fill = p.jackpot ? '#f0d0b4' : (i % 2 ? '#171a34' : '#10122a');
+    return `<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${fill}" stroke="#262a46" stroke-width="1.2"/>`;
+  }).join('');
+
+  // Подписи. Те, что при повороте колеса r оказались на левой половине, разворачиваем на 180°,
+  // чтобы ни одна не была вверх ногами: читаются слева направо.
+  const flips = r => PRIZES.map((p, i) => { const a = ((i * SEG + r) % 360 + 360) % 360; return a > 180 + 1e-6 && a < 360 - 1e-6; });
+  const labels = r => PRIZES.map((p, i) => {
+    const mid = i * SEG, flip = flips(r)[i];
+    const ink = p.jackpot ? '#0a0b18' : '#efe9e0';
+    const sub = p.jackpot ? '#7a5238' : '#a6a4b6';
+    const tx = flip ? -(R - 20) : R - 20, ta = flip ? 'start' : 'end';
+    return `<g transform="rotate(${flip ? mid + 90 : mid - 90})">${p.lines.length > 1
+        ? `<text x="${tx}" y="-3" text-anchor="${ta}" font-family="Golos Text, sans-serif" font-weight="700" font-size="17" fill="${ink}">${esc(p.lines[0])}</text>
+           <text x="${tx}" y="16" text-anchor="${ta}" font-family="Onest, sans-serif" font-weight="500" font-size="13.5" fill="${sub}">${esc(p.lines[1])}</text>`
+        : `<text x="${tx}" y="6" text-anchor="${ta}" font-family="Golos Text, sans-serif" font-weight="700" font-size="17" fill="${ink}">${esc(p.lines[0])}</text>`}
+      </g>`;
+  }).join('');
+
+  const dots = Array.from({ length: N * 3 }, (_, i) => {
+    const [x, y] = pt(i * SEG / 3 - SEG / 2, 243);
+    return i % 3 === 0
+      ? `<circle class="rim-bulb${(i / 3) % 2 ? ' b' : ''}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3.6" fill="${(i / 3) % 2 ? '#e0654c' : '#f0d0b4'}"/>`
+      : `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2" fill="#4a4b66"/>`;
+  }).join('');
+
+  wheel.innerHTML = `
+    <circle r="254" fill="#0d0f22" stroke="#262a46" stroke-width="1.5"/>
+    <circle r="233" fill="none" stroke="#cf9f74" stroke-width="2"/>
+    ${segs}
+    <g id="labels" style="transition: opacity .18s">${labels(0)}</g>
+    ${dots}`;
+  const labelsG = $('labels');
+  let shownFlips = flips(0).join();
+  // Колесо остановилось — переворачиваем подписи, которые оказались вверх ногами.
+  function relabel(fade = true) {
+    const key = flips(rot).join();
+    if (key === shownFlips) return;
+    shownFlips = key;
+    if (!fade || reduced) { labelsG.innerHTML = labels(rot); return; }
+    labelsG.style.opacity = 0;
+    setTimeout(() => { labelsG.innerHTML = labels(rot); labelsG.style.opacity = 1; }, 180);
+  }
+
+  $('nPrizes').textContent = N;
+
+  // ===== Логика =====
+  const rand = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 2 ** 32; };
+  // Только для предпросмотра без сервера: случайный обычный приз.
+  const DEMO = PRIZES.map((p, i) => i).filter(i => !PRIZES[i].jackpot && PRIZES[i].id !== 'RC');
+  const pick = () => PRIZES.findIndex(p => p.id === 'UH'); // демо: всегда $500
+  // Настоящий код приза выдаёт сервер (ключ шифрования хранится только там и у куратора).
+  // Без сервера (превью) показываем демо-код, который куратор не примет.
+  const DEMO_CODES = ["D94Y-LXE4","X8Q9-HXF6","YNZM-SDRE","YHGM-GHF6","CCEN-T2BW","BX2N-3FJT","7KWP-W528","GCPR-V7YW","2F3V-QTZN","3SX5-7HTM","RXRC-KEB2","ZC86-K6C3","KK4Y-EXCE","HWX9-ZATF","RNJL-RNJQ","Q7T9-RYR2","C7GP-W5HD","9DFA-MNQV","XTZ8-2MNU","BS94-9GZZ","HL9P-VZXB","4AVY-Y3SG","VQ6L-ZSB4","P5VP-DKNX","AYJC-CZBU","QET8-66H9","EJ7V-PG2R","KU4E-XM52","S94T-L469","8PU9-FEJ9","ZZ2A-LRN2","SVFH-ZJFQ","U7N9-KU7F","U8T4-GWVT","4KX6-KH4R","SMSK-KSEC","NAPH-TYRH","29ZN-QDCQ","3ZZ7-5TJ7","DJQF-RCGU","DKX9-SWHF","PBPE-HALR","74D8-3DZA","LJUU-K9N2","H7KF-5DEX","HQ3W-KY2G","2H4U-G5L4","DHUF-CLNY","DV9A-633A","KDZM-5VHF","FGZF-X7AE","7B5U-APEZ","2P8G-R2GU","VEAH-BYH8","GLCE-QHNL","RCVQ-FYT6","ZG9L-FXB6","QBVU-AMGN","QHS8-J3BD","WYQY-PXZ4"]; // демо: коды не проходят проверку куратора
+  const makeCode = () => 'RV-' + DEMO_CODES[Math.floor(rand() * DEMO_CODES.length)];
+  const restAngle = (i, jitter = 0) => ((360 - i * SEG + jitter) % 360 + 360) % 360;
+  const setRot = r => { rot = r; wheel.style.transform = `rotate(${r}deg)`; };
+
+  function message(st) {
+    const p = PRIZES.find(x => x.id === st.prize);
+    return `Здравствуйте! Мой приз в колесе фортуны RVT: ${p.name}.\nКод: ${st.code}` + (st.u ? `\nМой Telegram: @${st.u}` : '');
+  }
+
+  function showResult(st) {
+    const p = PRIZES.find(x => x.id === st.prize);
+    if (!p) return false;
+    $('play').hidden = true;
+    $('result').hidden = false;
+    $('rPrize').textContent = p.name;
+    $('rCode').textContent = st.code;
+    $('rMsg').textContent = message(st);
+    if (CONFIG.CURATOR) {
+      const a = $('rTg');
+      a.href = `https://t.me/${encodeURIComponent(CONFIG.CURATOR)}?text=${encodeURIComponent(message(st))}`;
+      a.hidden = false;
+    }
+    $('stage').classList.remove('can');
+    $('rAgain').hidden = !CONFIG.TEST_MODE;
+    return true;
+  }
+
+  function animateTo(target, done) {
+    const from = rot, dist = target - from, ms = reduced ? 1200 : CONFIG.SPIN_MS;
+    const ease = t => 1 - (1 - t) ** 4;
+    let t0 = null, lastSeg = Math.floor((from + SEG / 2) / SEG);
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      const t = Math.min(1, (now - t0) / ms);
+      setRot(from + dist * ease(t));
+      const seg = Math.floor((rot + SEG / 2) / SEG);
+      if (seg !== lastSeg && !reduced) {
+        lastSeg = seg;
+        pointer.classList.add('tick');
+        requestAnimationFrame(() => requestAnimationFrame(() => pointer.classList.remove('tick')));
+      }
+      if (t < 1) requestAnimationFrame(frame); else { relabel(); done(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function confetti() {
+    if (reduced) return;
+    const cv = $('confetti'), ctx = cv.getContext('2d');
+    cv.hidden = false;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+    const cols = ['#f0d0b4', '#cf9f74', '#efe9e0', '#e0654c', '#a6a4b6'];
+    const parts = Array.from({ length: 160 }, () => ({
+      x: innerWidth / 2 + (rand() - .5) * innerWidth * .3, y: innerHeight * .35,
+      vx: (rand() - .5) * 14, vy: -rand() * 14 - 4, r: rand() * Math.PI,
+      vr: (rand() - .5) * .3, w: 5 + rand() * 6, h: 3 + rand() * 4, c: cols[Math.floor(rand() * cols.length)],
+    }));
+    const end = performance.now() + 3200;
+    (function f(now) {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const p of parts) {
+        p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+      }
+      if (now < end) requestAnimationFrame(f); else { ctx.clearRect(0, 0, innerWidth, innerHeight); cv.hidden = true; }
+    })(performance.now());
+  }
+
+  const cleanNick = v => v.trim().replace(/^https?:\/\/t\.me\//i, '').replace(/^@+/, '');
+  function fail(msg) {
+    $('err').textContent = msg;
+    $('field').classList.add('bad');
+  }
+  function resetBtn() {
+    spinning = false;
+    $('spinBtn').disabled = false;
+    $('spinBtn').textContent = 'Крутить колесо';
+    $('tg').disabled = false;
+    $('stage').classList.add('can');
+  }
+
+  async function spin() {
+    if (spinning || $('play').hidden) return;
+    const u = cleanNick($('tg').value);
+    if (!/^[A-Za-z0-9_]{4,32}$/.test(u)) {
+      fail(u ? 'Ник в Telegram — латиница, цифры и _, от 4 символов. Пример: ivan_trader' : 'Сначала впишите свой ник в Telegram — без него приз не выдать.');
+      $('tg').focus();
+      return;
+    }
+    $('err').textContent = '';
+    $('field').classList.remove('bad');
+    spinning = true;
+    $('stage').classList.remove('can');
+    $('spinBtn').disabled = true;
+    $('tg').disabled = true;
+    $('spinBtn').textContent = 'Крутится…';
+    // На телефоне колесо может быть выше экрана — показываем его, пока крутится.
+    const sr = $('stage').getBoundingClientRect();
+    if (sr.top < 0 || sr.bottom > innerHeight) $('stage').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+
+    let st;
+    if (CONFIG.API_URL && !PREVIEW) {
+      try {
+        const res = await fetch(`${CONFIG.API_URL}?action=spin&u=${encodeURIComponent(u)}`);
+        const d = await res.json();
+        if (!d.ok) throw new Error(d.error || 'server');
+        if (!PRIZES[d.idx]) throw new Error('prize');
+        st = { u, prize: PRIZES[d.idx].id, code: String(d.code), at: Date.now(), repeat: !!d.repeat, left: Number(d.left) || 0 };
+      } catch (err) {
+        resetBtn();
+        const why = String(err.message);
+        fail(why === 'not_allowed' ? 'Этого ника нет в списке участников. Проверьте написание или напишите куратору, чтобы вас добавили.'
+          : why === 'bad_nick' ? 'Сервер не принял ник — проверьте написание.'
+          : 'Не получилось связаться с сервером. Проверьте интернет и попробуйте ещё раз.');
+        return;
+      }
+    } else {
+      const i = pick();
+      st = { u, prize: PRIZES[i].id, code: makeCode(i), at: Date.now() };
+    }
+    store.set(st); // сохраняем до анимации, чтобы перезагрузка не давала второй попытки
+
+    const i = PRIZES.findIndex(p => p.id === st.prize);
+    const jitter = (rand() - .5) * SEG * .7;
+    const base = rot - (rot % 360);
+    const target = base + 360 * (reduced ? 2 : 7) + restAngle(i, jitter);
+    animateTo(target, () => {
+      spinning = false;
+      showResult(st);
+      $('result').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
+      if (st.repeat) $('rNote').textContent = 'Новых прокруток с этим ником нет — это ваш последний приз.';
+      else confetti();
+      showMore(st.left);
+    });
+  }
+  $('tg').addEventListener('input', () => { $('err').textContent = ''; $('field').classList.remove('bad'); });
+  $('tg').addEventListener('keydown', e => { if (e.key === 'Enter') spin(); });
+  $('spinBtn').addEventListener('click', spin);
+
+  $('stage').addEventListener('click', spin);
+
+  $('rCopy').addEventListener('click', async () => {
+    const txt = $('rMsg').textContent;
+    try { await navigator.clipboard.writeText(txt); $('copied').textContent = 'Скопировано — отправьте куратору.'; }
+    catch { $('copied').textContent = 'Выделите текст выше и скопируйте вручную.'; }
+  });
+
+  // Ещё прокрутки: ник вписан в список участников несколько раз (например, за несколько депозитов).
+  const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'прокрутка' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'прокрутки' : 'прокруток';
+  function showMore(left) {
+    const b = $('rMore');
+    b.hidden = !(left > 0);
+    if (left > 0) b.textContent = `Крутить ещё раз · у вас ${left} ${plural(left)}`;
+  }
+  $('rMore').addEventListener('click', () => {
+    if (spinning) return;
+    const u = (store.get() || {}).u || '';
+    $('result').hidden = true;
+    $('rMore').hidden = true;
+    $('play').hidden = false;
+    $('rTg').hidden = true;
+    $('copied').textContent = '';
+    $('rNote').textContent = 'Демонстрация: по этой странице приз не выдаётся.';
+    $('tg').value = u;
+    resetBtn();
+    spin();
+  });
+
+  $('rAgain').addEventListener('click', () => {
+    if (spinning) return;
+    store.clear();
+    $('result').hidden = true;
+    $('play').hidden = false;
+    $('rTg').hidden = true;
+    $('copied').textContent = '';
+    resetBtn();
+    spin();
+  });
+
+
+  // ===== Восстановление при повторном визите =====
+  const saved = store.get();
+  if (saved && PRIZES.some(p => p.id === saved.prize)) {
+    setRot(restAngle(PRIZES.findIndex(p => p.id === saved.prize)));
+    relabel(false);
+    showResult(saved);
+    // Куратор мог добавить прокрутки после прошлого визита — спрашиваем сервер.
+    if (CONFIG.API_URL && !PREVIEW && saved.u) {
+      fetch(`${CONFIG.API_URL}?action=status&u=${encodeURIComponent(saved.u)}`)
+        .then(r => r.json()).then(d => { if (d.ok && !spinning && $('play').hidden) showMore(d.left); }).catch(() => {});
+    }
+  }
+}
+</script>
+<script>
+// ===== Новогоднее: гирлянда под шапкой и снег =====
+{
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS = ['#f0d0b4', '#e0654c', '#cfe6f2', '#cf9f74'];
+
+  // Гирлянда: провод провисает дугами, лампочки висят по провисам.
+  const g = document.getElementById('garland');
+  function drawGarland() {
+    const w = g.getBoundingClientRect().width;
+    if (!w) return;
+    const span = w < 600 ? 64 : 84, n = Math.max(3, Math.round(w / span)), step = w / n, sag = 12;
+    let d = 'M0 0', bulbs = '';
+    for (let k = 0; k < n; k++) {
+      const x0 = k * step, x1 = x0 + step;
+      d += ` Q${(x0 + step / 2).toFixed(1)} ${sag * 2} ${x1.toFixed(1)} 0`;
+      for (const t of [0.3, 0.7]) { // две лампочки на дугу, точно на кривой
+        const x = x0 + step * t, y = 2 * (1 - t) * t * sag * 2, j = k * 2 + (t > .5 ? 1 : 0), c = COLORS[j % COLORS.length];
+        bulbs += `<g class="bulb d${j % 3}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+          <rect x="-1.8" y="0" width="3.6" height="3.4" fill="#5a5e7e"/>
+          <ellipse cx="0" cy="8" rx="3.6" ry="5" fill="${c}" style="filter: drop-shadow(0 0 5px ${c})"/></g>`;
+      }
+    }
+    g.setAttribute('viewBox', `0 0 ${w.toFixed(1)} 34`);
+    g.innerHTML = `<path d="${d}"/>${bulbs}`;
+  }
+  drawGarland();
+  addEventListener('resize', drawGarland);
+
+  // Снег: мягкие хлопья разного размера, ближние крупнее и быстрее.
+  const cv = document.getElementById('snow'), ctx = cv.getContext('2d');
+  let W = 0, H = 0, flakes = [];
+  const mk = (top) => {
+    const z = Math.random(); // 0 — далеко, 1 — близко
+    return { x: Math.random() * W, y: top ? -10 : Math.random() * H, r: .7 + z * 2.3, vy: .25 + z * .9, a: .25 + z * .6,
+             ph: Math.random() * 6.28, sw: .3 + Math.random() * .8 };
+  };
+  function size() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const want = Math.round(Math.min(150, W * H / 9000));
+    while (flakes.length < want) flakes.push(mk(false));
+    flakes.length = want;
+  }
+  function draw(dt) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#fff';
+    for (const f of flakes) {
+      f.ph += .012 * dt; f.y += f.vy * dt; f.x += Math.sin(f.ph) * f.sw * .5 * dt;
+      if (f.y > H + 6) Object.assign(f, mk(true));
+      if (f.x > W + 6) f.x = -6; else if (f.x < -6) f.x = W + 6;
+      ctx.globalAlpha = f.a; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  size();
+  addEventListener('resize', size);
+  if (reduced) draw(0); // без анимации — просто лёгкий снег на фоне
+  else {
+    let last = performance.now();
+    const loop = now => { const dt = Math.min(3, (now - last) / 16.7); last = now; draw(dt); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
